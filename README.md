@@ -55,3 +55,15 @@ npm test
 ```
 
 `npm install` also downloads Chrome for Testing (about 150 MB), because regular Chrome no longer lets automated tests load an unpacked extension. If npm skipped that download, run `npx puppeteer browsers install chrome` in `test/`. The run takes about 15 seconds in a hidden browser window and prints `PASS` or `FAIL` for each case; it exits with an error if any case fails.
+
+## Release a new version
+
+1. Bump `version` in `manifest.json` and commit it.
+2. Tag the commit with the same version and push the tag:
+
+   ```sh
+   git tag v1.2
+   git push origin v1.2
+   ```
+
+The Release workflow runs the tests, builds `chrono-tabs.zip`, and attaches it to the `v1.2` release, creating the release if it doesn't exist. It stops without publishing if a test fails or the tag doesn't match the manifest version.

@@ -1,0 +1,76 @@
+name: Release
+
+# Pushing a tag such as v1.2 runs the tests, builds chrono-tabs.zip, and
+# attaches it to that tag's GitHub release. Running the workflow by hand runs
+# the tests and builds the zip without publishing anything.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: test/package-lock.json
+
+      # Ubuntu 24.04 blocks the user namespaces Chrome's sandbox needs.
+      - name: Allow Chrome's sandbox
+        run: echo 0 | sudo tee /proc/sys/kernel/apparmor_restrict_unprivileged_userns
+
+      - name: Install test dependencies and Chrome for Testing
+        working-directory: test
+        run: npm ci
+
+      - name: Run tests
+        working-directory: test
+        run: npm test
+
+      - name: Check the tag matches the manifest version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version=$(jq -r .version manifest.json)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match manifest.json version $version"
+            exit 1
+          fi
+
+      - name: Build chrono-tabs.zip
+        run: |
+          mkdir -p dist/chrono-tabs
+          cp manifest.json background.js README.md dist/chrono-tabs/
+          (cd dist && zip -qrX chrono-tabs.zip chrono-tabs && unzip -l chrono-tabs.zip)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chrono-tabs
+          path: dist/chrono-tabs.zip
+
+  release:
+    needs: test-and-build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: chrono-tabs
+
+      - name: Attach the zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" chrono-tabs.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" chrono-tabs.zip \
+              --title "Chrono Tabs ${GITHUB_REF_NAME#v}" --generate-notes
+          fi
