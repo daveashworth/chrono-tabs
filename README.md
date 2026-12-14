@@ -13,13 +13,13 @@ It only uses Chrome's `tabs` and `tabGroups` permissions. It reads no page conte
 
 ## Download
 
-Clone the repository:
+The easiest way: download **`chrono-tabs.zip`** from the [latest release](https://github.com/daveashworth/chrono-tabs/releases/latest) and unzip it. You get a `chrono-tabs` folder with just the extension in it.
+
+Or clone the repository, which also includes the tests:
 
 ```sh
 git clone https://github.com/daveashworth/chrono-tabs.git
 ```
-
-Or download it without Git: on the GitHub page, click **Code → Download ZIP**, then unzip it.
 
 Put the folder somewhere permanent first. Chrome loads the extension from that folder each time it starts, so moving or deleting it removes the extension.
 
@@ -40,7 +40,7 @@ Just switch tabs as usual. There is no button or settings page. To turn it off, 
 
 ## Update
 
-Pull the latest version (or download the ZIP again into the same folder), then click the reload icon on the Chrono Tabs card on `chrome://extensions`.
+Pull the latest version, or download the newest release zip and replace the folder's contents, then click the reload icon on the Chrono Tabs card on `chrome://extensions`.
 
 ## Run the tests
 
