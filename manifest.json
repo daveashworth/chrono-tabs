@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Chrono Tabs",
+  "version": "1.0",
+  "description": "Keeps tabs in chronological order - most recently interacted tabs on the right",
+  "permissions": ["tabs"],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
