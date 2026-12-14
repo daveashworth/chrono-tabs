@@ -1,0 +1,11 @@
+{
+  "name": "chrono-tabs-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tabs.test.js"
+  },
+  "devDependencies": {
+    "puppeteer": "^24.0.0"
+  }
+}
