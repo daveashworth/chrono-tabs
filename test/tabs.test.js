@@ -1,6 +1,8 @@
 // Loads Chrono Tabs into Chrome for Testing and checks the tab order it produces.
 // Each window starts with an active anchor tab Z at the left; the other tabs are
 // opened in the background, so only the activations below trigger the extension.
+// Tabs are told apart by id, because the extension (and so this worker) has no
+// permission to read tab urls or titles (it does not request "tabs").
 import puppeteer from 'puppeteer';
 import { fileURLToPath } from 'node:url';
 
@@ -17,14 +19,13 @@ let failures = 0;
 
 async function openWindow(names) {
   return run(async (names) => {
+    globalThis.tabNames ??= new Map();
     const w = await chrome.windows.create({ url: 'data:text/plain,Z' });
+    tabNames.set(w.tabs[0].id, 'Z');
     await new Promise((r) => setTimeout(r, 500)); // let Z's own activation settle
     for (const n of names) {
-      await chrome.tabs.create({ windowId: w.id, url: `data:text/plain,${n}`, active: false });
-    }
-    // A new tab's url stays empty until it loads; the helpers below find tabs by url.
-    while ((await chrome.tabs.query({ windowId: w.id })).some((t) => t.status !== 'complete')) {
-      await new Promise((r) => setTimeout(r, 50));
+      const tab = await chrome.tabs.create({ windowId: w.id, url: `data:text/plain,${n}`, active: false });
+      tabNames.set(tab.id, n);
     }
     return w.id;
   }, names);
@@ -47,7 +48,7 @@ async function pin(windowId, positions) {
 
 async function activate(windowId, name) {
   await run(async (windowId, name) => {
-    const tab = (await chrome.tabs.query({ windowId })).find((t) => t.url.endsWith(',' + name));
+    const tab = (await chrome.tabs.query({ windowId })).find((t) => tabNames.get(t.id) === name);
     await chrome.tabs.update(tab.id, { active: true });
   }, windowId, name);
 }
@@ -57,7 +58,7 @@ async function check(label, windowId, expected) {
   const actual = await run(async (windowId) => {
     const tabs = await chrome.tabs.query({ windowId });
     return tabs
-      .map((t) => (t.pinned ? '*' : '') + t.url.split(',')[1] + (t.groupId !== -1 ? '[g]' : ''))
+      .map((t) => (t.pinned ? '*' : '') + tabNames.get(t.id) + (t.groupId !== -1 ? '[g]' : ''))
       .join(' ');
   }, windowId);
   const ok = actual === expected;
