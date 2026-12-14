@@ -1,11 +1,14 @@
 name: Release
 
 # Pushing a tag such as v1.2 runs the tests, builds chrono-tabs.zip, and
-# attaches it to that tag's GitHub release. Running the workflow by hand runs
-# the tests and builds the zip without publishing anything.
+# attaches it to that tag's GitHub release. Pushes and pull requests to main,
+# and runs started by hand, test and build the zip without publishing anything.
 on:
   push:
+    branches: [main]
     tags: ["v*"]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 jobs:

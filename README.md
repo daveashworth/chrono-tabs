@@ -67,3 +67,5 @@ npm test
    ```
 
 The Release workflow runs the tests, builds `chrono-tabs.zip`, and attaches it to the `v1.2` release, creating the release if it doesn't exist. It stops without publishing if a test fails or the tag doesn't match the manifest version.
+
+The same workflow runs the tests on every push and pull request to `main`, without publishing anything.
