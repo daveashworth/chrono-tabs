@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="16" y2="16">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#9333EA"/>
+    </linearGradient>
+  </defs>
+  <!-- Drawn on the 16 px grid: one older tab, the active tab with clock hands, toolbar -->
+  <rect width="16" height="16" rx="3.5" fill="url(#bg)"/>
+  <path d="M2 12V6.5Q2 5 3.5 5H8V12Z" fill="#fff" fill-opacity=".5"/>
+  <path d="M6 12V3.5Q6 2 7.5 2H12.5Q14 2 14 3.5V12Z" fill="url(#bg)" stroke="url(#bg)" stroke-width="1"/>
+  <path d="M6 12V3.5Q6 2 7.5 2H12.5Q14 2 14 3.5V12Z" fill="#fff"/>
+  <rect x="2" y="12" width="12" height="2" rx="1" fill="#fff"/>
+  <path d="M10 4.5V7.5H12" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="square"/>
+</svg>

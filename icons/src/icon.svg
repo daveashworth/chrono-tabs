@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="16" y1="16" x2="112" y2="112">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#9333EA"/>
+    </linearGradient>
+  </defs>
+  <!-- 96x96 artwork inside 16px transparent padding, per Chrome Web Store icon guidelines -->
+  <rect x="16" y="16" width="96" height="96" rx="24" fill="url(#bg)"/>
+  <!-- Older tabs fade and shrink to the left; each is outlined in the tile colour -->
+  <path d="M24 88Q30 88 30 82V61Q30 54 37 54H63Q70 54 70 61V82Q70 88 76 88Z" fill="#fff" fill-opacity=".32"/>
+  <path d="M38 88Q44 88 44 82V53Q44 46 51 46H77Q84 46 84 53V82Q84 88 90 88Z" fill="url(#bg)" stroke="url(#bg)" stroke-width="5"/>
+  <path d="M38 88Q44 88 44 82V53Q44 46 51 46H77Q84 46 84 53V82Q84 88 90 88Z" fill="#fff" fill-opacity=".6"/>
+  <!-- The most recent tab is active and joins the toolbar -->
+  <path d="M52 88Q58 88 58 82V45Q58 38 65 38H91Q98 38 98 45V82Q98 88 104 88Z" fill="url(#bg)" stroke="url(#bg)" stroke-width="5"/>
+  <path d="M52 88Q58 88 58 82V45Q58 38 65 38H91Q98 38 98 45V82Q98 88 104 88Z" fill="#fff"/>
+  <rect x="24" y="87" width="80" height="8" rx="4" fill="#fff"/>
+  <!-- Clock face for "chrono" -->
+  <circle cx="78" cy="64" r="12.5" fill="none" stroke="#7C3AED" stroke-width="5"/>
+  <path d="M78 57.5V64h5.5" fill="none" stroke="#7C3AED" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

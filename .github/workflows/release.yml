@@ -48,6 +48,7 @@ jobs:
         run: |
           mkdir -p dist/chrono-tabs
           cp manifest.json background.js README.md dist/chrono-tabs/
+          mkdir -p dist/chrono-tabs/icons && cp icons/*.png dist/chrono-tabs/icons/
           (cd dist && zip -qrX chrono-tabs.zip chrono-tabs && unzip -l chrono-tabs.zip)
 
       - uses: actions/upload-artifact@v7

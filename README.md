@@ -9,7 +9,7 @@ A Chrome extension that keeps your tabs in the order you used them. Whenever you
 - Flicking through tabs quickly (for example with Ctrl+Tab) only moves the tab you stop on.
 - If you are dragging a tab when it would move, Chrono Tabs waits until you let go and tries again.
 
-It only uses Chrome's `tabs` and `tabGroups` permissions. It reads no page content and sends nothing anywhere.
+It needs only Chrome's `tabGroups` permission, so Chrome shows no install warning. It can't see your tabs' addresses, titles or page content, and it sends nothing anywhere. See the [privacy policy](PRIVACY.md).
 
 ## Download
 
@@ -69,3 +69,5 @@ npm test
 The Release workflow runs the tests, builds `chrono-tabs.zip`, and attaches it to the `v1.2` release, creating the release if it doesn't exist. It stops without publishing if a test fails or the tag doesn't match the manifest version.
 
 The same workflow runs the tests on every push and pull request to `main`, without publishing anything.
+
+To update the Chrome Web Store listing, upload the release's `chrono-tabs.zip` in the [Developer Dashboard](https://chrome.google.com/webstore/devconsole). The listing text, privacy answers and images are in [`store/`](store/).

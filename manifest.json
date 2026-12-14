@@ -1,12 +1,18 @@
 {
   "manifest_version": 3,
   "name": "Chrono Tabs",
-  "version": "1.1",
-  "description": "Keeps tabs in chronological order - most recently interacted tabs on the right",
+  "version": "1.2",
+  "description": "Keeps your tabs in the order you used them: the tab you switch to moves to the right end of the tab strip.",
   "permissions": [
     "tabGroups"
   ],
   "background": {
     "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
   }
 }
