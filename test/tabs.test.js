@@ -22,6 +22,10 @@ async function openWindow(names) {
     for (const n of names) {
       await chrome.tabs.create({ windowId: w.id, url: `data:text/plain,${n}`, active: false });
     }
+    // A new tab's url stays empty until it loads; the helpers below find tabs by url.
+    while ((await chrome.tabs.query({ windowId: w.id })).some((t) => t.status !== 'complete')) {
+      await new Promise((r) => setTimeout(r, 50));
+    }
     return w.id;
   }, names);
 }
