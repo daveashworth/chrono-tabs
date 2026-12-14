@@ -1,5 +1,7 @@
 # Chrono Tabs
 
+![Clicking tabs in Chrome: each clicked tab slides to the right end of the tab strip](docs/demo.gif)
+
 A Chrome extension that keeps your tabs in the order you used them. Whenever you switch to a tab, it moves to the right end of the window, so your most recently used tabs sit on the right and the ones you haven't touched in a while drift to the left.
 
 - Pinned tabs stay where they are.
@@ -39,3 +41,17 @@ Just switch tabs as usual. There is no button or settings page. To turn it off, 
 ## Update
 
 Pull the latest version (or download the ZIP again into the same folder), then click the reload icon on the Chrono Tabs card on `chrome://extensions`.
+
+## Run the tests
+
+The tests load the extension into a real browser, open windows of tabs, and check the tab order after each switch: plain tabs, tab groups, pinned tabs, quick switching, and a move refused while a tab is being dragged.
+
+You need [Node.js](https://nodejs.org) 18 or newer.
+
+```sh
+cd test
+npm install
+npm test
+```
+
+`npm install` also downloads Chrome for Testing (about 150 MB), because regular Chrome no longer lets automated tests load an unpacked extension. If npm skipped that download, run `npx puppeteer browsers install chrome` in `test/`. The run takes about 15 seconds in a hidden browser window and prints `PASS` or `FAIL` for each case; it exits with an error if any case fails.
