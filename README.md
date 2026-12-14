@@ -70,4 +70,4 @@ The Release workflow runs the tests, builds `chrono-tabs.zip`, and attaches it t
 
 The same workflow runs the tests on every push and pull request to `main`, without publishing anything.
 
-To update the Chrome Web Store listing, upload the release's `chrono-tabs.zip` in the [Developer Dashboard](https://chrome.google.com/webstore/devconsole). The listing text, privacy answers and images are in [`store/`](store/).
+To update the Chrome Web Store listing, upload the release's `chrono-tabs-webstore.zip` in the [Developer Dashboard](https://chrome.google.com/webstore/devconsole). The listing text, privacy answers and images are in [`store/`](store/).

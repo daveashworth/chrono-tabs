@@ -1,7 +1,7 @@
 name: Release
 
-# Pushing a tag such as v1.2 runs the tests, builds chrono-tabs.zip, and
-# attaches it to that tag's GitHub release. Pushes and pull requests to main,
+# Pushing a tag such as v1.2 runs the tests, builds chrono-tabs.zip and
+# chrono-tabs-webstore.zip, and attaches them to that tag's GitHub release. Pushes and pull requests to main,
 # and runs started by hand, test and build the zip without publishing anything.
 on:
   push:
@@ -50,11 +50,15 @@ jobs:
           cp manifest.json background.js README.md dist/chrono-tabs/
           mkdir -p dist/chrono-tabs/icons && cp icons/*.png dist/chrono-tabs/icons/
           (cd dist && zip -qrX chrono-tabs.zip chrono-tabs && unzip -l chrono-tabs.zip)
+          # The Chrome Web Store wants manifest.json at the top of the zip, with no folder.
+          (cd dist/chrono-tabs && zip -qrX ../chrono-tabs-webstore.zip . && unzip -l ../chrono-tabs-webstore.zip)
 
       - uses: actions/upload-artifact@v7
         with:
           name: chrono-tabs
-          path: dist/chrono-tabs.zip
+          path: |
+            dist/chrono-tabs.zip
+            dist/chrono-tabs-webstore.zip
 
   release:
     needs: test-and-build
@@ -73,8 +77,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" chrono-tabs.zip --clobber
+            gh release upload "$GITHUB_REF_NAME" chrono-tabs.zip chrono-tabs-webstore.zip --clobber
           else
-            gh release create "$GITHUB_REF_NAME" chrono-tabs.zip \
+            gh release create "$GITHUB_REF_NAME" chrono-tabs.zip chrono-tabs-webstore.zip \
               --title "Chrono Tabs ${GITHUB_REF_NAME#v}" --generate-notes
           fi

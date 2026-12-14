@@ -1,6 +1,6 @@
 # Chrome Web Store listing
 
-Copy these into the Chrome Web Store Developer Dashboard. Upload `chrono-tabs.zip` from the latest GitHub release as the package.
+Copy these into the Chrome Web Store Developer Dashboard. Upload `chrono-tabs-webstore.zip` from the latest GitHub release as the package. (The other zip, `chrono-tabs.zip`, wraps the files in a folder for loading by hand, which the store rejects.)
 
 ## Store listing tab
 
